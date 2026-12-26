@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RED RUSSIA — Ролеплей игра | Скачать</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #e11d2e;
+    --red-light: #ff3b4e;
+    --red-dark: #a8101f;
+    --dark: #0a0a0c;
+    --card: #141418;
+    --gray: #8a8a94;
+    --ease: cubic-bezier(.22,.61,.36,1);
+    --ease-soft: cubic-bezier(.25,.46,.45,.94);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: var(--dark);
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(225,29,46,0.25), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(225,29,46,0.15), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { position: relative; z-index: 1; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(225,29,46,0.45), 0 10px 40px rgba(225,29,46,0.35); }
+    50% { box-shadow: 0 0 0 16px rgba(225,29,46,0), 0 10px 40px rgba(225,29,46,0.5); }
+  }
+  @keyframes shine {
+    0% { left: -120%; }
+    70%, 100% { left: 130%; }
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes badgePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .7; }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.1s var(--ease-soft), transform 1.1s var(--ease);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6vw;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,12,0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    z-index: 10;
+    animation: fadeIn 1s var(--ease-soft) both;
+  }
+
+  .logo {
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    transition: transform .5s var(--ease);
+  }
+  .logo:hover { transform: scale(1.04); }
+  .logo span { color: var(--red); }
+
+  nav a {
+    color: var(--gray);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color .4s var(--ease-soft);
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0; height: 2px;
+    background: var(--red);
+    transition: width .5s var(--ease);
+  }
+  nav a:hover { color: #fff; }
+  nav a:hover::after { width: 100%; }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--red-light), var(--red), var(--red-dark));
+    background-size: 200% 200%;
+    animation: gradientMove 6s ease infinite, pulseGlow 3.5s ease-in-out infinite;
+    color: #fff;
+    text-decoration: none;
+    padding: 20px 55px;
+    border-radius: 14px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    overflow: hidden;
+    cursor: pointer;
+    border: none;
+    transition: transform .55s var(--ease), box-shadow .55s var(--ease-soft);
+    z-index: 1;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -120%;
+    width: 60%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-20deg);
+    animation: shine 4.5s ease-in-out infinite;
+  }
+  .btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 55px rgba(225,29,46,0.65);
+  }
+  .btn:active { transform: translateY(-1px) scale(1.01); }
+
+  .btn .arrow {
+    display: inline-block;
+    transition: transform .55s var(--ease);
+  }
+  .btn:hover .arrow { transform: translateX(6px); }
+
+  .btn-sm {
+    padding: 12px 28px;
+    font-size: 0.9rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(225,29,46,0.3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: none;
+    animation: none;
+  }
+  .btn-ghost::before { display: none; }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: var(--red);
+    box-shadow: 0 12px 40px rgba(225,29,46,0.35);
+  }
+
+  .hero {
+    text-align: center;
+    padding: 100px 6vw 80px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(225,29,46,0.15);
+    border: 1px solid rgba(225,29,46,0.5);
+    color: #ff5c6a;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    animation: badgePulse 3s ease-in-out infinite;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 25px;
+    animation: fadeUp 1.2s var(--ease) both;
+    animation-delay: .15s;
+  }
+  h1 .red {
+    background: linear-gradient(90deg, var(--red-light), var(--red), var(--red-light));
+    background-size: 200% 200%;
+    animation: gradientMove 7s ease infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    color: var(--gray);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    animation: fadeUp 1.2s var(--ease) both;
+    animation-delay: .35s;
+  }
+
+  .server-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    animation: fadeUp 1.2s var(--ease) both;
+    animation-delay: .5s;
+  }
+  .server-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 22px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: center;
+    justify-content: center;
+    transition: border-color .6s var(--ease-soft), box-shadow .6s var(--ease-soft);
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+  .server-card:hover {
+    border-color: rgba(225,29,46,0.4);
+    box-shadow: 0 12px 40px rgba(225,29,46,0.12);
+  }
+  .server-item { text-align: left; }
+  .server-item .label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray);
+    margin-bottom: 6px;
+  }
+  .server-item .value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .server-name {
+    font-family: 'Consolas', monospace;
+    color: #fff;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+  }
+  .status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #2ecc71;
+    box-shadow: 0 0 10px #2ecc71;
+    animation: blink 2s ease-in-out infinite;
+    display: inline-block;
+  }
+  .status-text {
+    color: #2ecc71;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1.2s var(--ease) both;
+    animation-delay: .65s;
+  }
+
+  .features {
+    padding: 80px 6vw;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    margin-bottom: 60px;
+  }
+  .section-title span { color: var(--red); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    padding: 35px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .7s var(--ease),
+                border-color .7s var(--ease-soft),
+                box-shadow .7s var(--ease-soft);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(225,29,46,0.3), transparent 70%);
+    opacity: 0;
+    transition: opacity .8s var(--ease-soft);
+  }
+  .card:hover {
+    border-color: rgba(225,29,46,0.45);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(225,29,46,0.12);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card .icon {
+    font-size: 2.2rem;
+    margin-bottom: 18px;
+    display: inline-block;
+    transition: transform .7s var(--ease);
+  }
+  .card:hover .icon { transform: scale(1.2) rotate(-5deg); }
+
+  .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .card p { color: var(--gray); font-size: 0.95rem; line-height: 1.5; }
+
+  .cta {
+    text-align: center;
+    padding: 100px 6vw;
+    background: linear-gradient(180deg, transparent, rgba(225,29,46,0.08));
+  }
+  .cta h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    margin-bottom: 20px;
+  }
+  .cta p {
+    color: var(--gray);
+    margin-bottom: 35px;
+    font-size: 1.1rem;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  footer {
+    text-align: center;
+    padding: 35px 6vw;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: var(--gray);
+    font-size: 0.85rem;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s var(--ease-soft), visibility .6s var(--ease-soft);
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(24px) scale(.97);
+    transition: transform .6s var(--ease);
+  }
+  .modal-overlay.open .modal {
+    transform: translateY(0) scale(1);
+  }
+  .modal h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .modal h2 span { color: var(--red); }
+  .modal .sub {
+    color: var(--gray);
+    font-size: 0.92rem;
+    margin-bottom: 26px;
+    text-align: center;
+  }
+
+  .download-options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .download-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #0c0c10;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    transition: border-color .5s var(--ease-soft), background .5s var(--ease-soft), transform .5s var(--ease), opacity .5s;
+  }
+  .download-option:hover {
+    border-color: var(--red);
+    background: rgba(225,29,46,0.08);
+    transform: translateX(4px);
+  }
+  .download-option.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .download-option.disabled:hover {
+    border-color: rgba(255,255,255,0.1);
+    background: #0c0c10;
+    transform: none;
+  }
+  .download-option img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 10px;
+  }
+  .download-option .opt-text { text-align: left; flex: 1; }
+  .download-option .opt-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+  }
+  .download-option .opt-desc {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+  .download-option .opt-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #e74c3c;
+    background: rgba(231,76,60,0.12);
+    border: 1px solid rgba(231,76,60,0.4);
+    padding: 4px 10px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .close-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: var(--gray);
+    padding: 14px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: color .5s var(--ease-soft), border-color .5s var(--ease-soft), background .5s var(--ease-soft);
+  }
+  .close-btn:hover {
+    color: #fff;
+    border-color: rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .field { margin-bottom: 18px; text-align: left; }
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+  .field input,
+  .field select {
+    width: 100%;
+    background: #0c0c10;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color .5s var(--ease-soft), box-shadow .5s var(--ease-soft);
+  }
+  .field input:focus,
+  .field select:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(225,29,46,0.2);
+  }
+  .field select option { background: #0c0c10; color: #fff; }
+
+  .field input.invalid,
+  .field select.invalid {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231,76,60,0.2);
+    animation: shake .4s ease;
+  }
+  .field-error {
+    color: #e74c3c;
+    font-size: 0.8rem;
+    margin-top: 6px;
+    min-height: 0;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity .35s var(--ease-soft), transform .35s var(--ease);
+  }
+  .field-error.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .amount-row {
+    display: flex;
+    gap: 10px;
+  }
+  .amount-row input {
+    flex: 1;
+    min-width: 0;
+  }
+  .amount-row select {
+    width: 90px;
+    flex-shrink: 0;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .modal-actions .btn {
+    flex: 1;
+    padding: 16px 20px;
+    font-size: 1rem;
+    justify-content: center;
+  }
+
+  .form-status {
+    margin-top: 14px;
+    font-size: 0.88rem;
+    min-height: 20px;
+    text-align: center;
+    transition: opacity .4s;
+  }
+  .form-status.success { color: #2ecc71; }
+  .form-status.error { color: #e74c3c; }
+  .form-status.info { color: #ffc107; }
+
+  @media (max-width: 600px) {
+    nav { display: none; }
+    .hero { padding: 60px 6vw 50px; }
+    .btn { padding: 18px 36px; font-size: 1.02rem; }
+    .server-card { flex-direction: column; text-align: center; gap: 18px; }
+    .server-item { text-align: center; }
+    .modal { padding: 30px 24px; }
+    .modal-actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">RED<span>RUSSIA</span></div>
+    <nav>
+      <a href="#about">О игре</a>
+      <a href="#features">Особенности</a>
+      <a href="#download">Скачать</a>
+    </nav>
+    <button class="btn btn-sm" onclick="openDownload()">Скачать <span class="arrow">→</span></button>
+  </header>
+
+  <section class="hero" id="about">
+    <div class="badge">🔴 Ролеплей • Онлайн • Бесплатно</div>
+    <h1>Добро пожаловать<br>в <span class="red">RED RUSSIA</span></h1>
+    <p>Погрузись в атмосферу настоящего ролеплея. Строй жизнь, выбирай профессию,
+       создавай историю и стань частью большого сообщества.</p>
+
+    <div class="server-box">
+      <div class="server-card">
+        <div class="server-item">
+          <div class="label">Статус сервера</div>
+          <div class="value">
+            <span class="status-dot"></span>
+            <span class="status-text">Онлайн</span>
+          </div>
+        </div>
+        <div class="server-item">
+          <div class="label">Сервер</div>
+          <div class="value">
+            <span class="server-name">RED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn" onclick="openDownload()">⬇ Скачать игру <span class="arrow">→</span></button>
+      <button class="btn btn-ghost" onclick="openDonate()">💎 Донат</button>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2 class="section-title reveal">Почему <span>RED RUSSIA</span>?</h2>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="icon">🎭</div>
+        <h3>Настоящий ролеплей</h3>
+        <p>Отмывай роли, создавай бизнес, работай в госструктурах и живи реальной жизнью в виртуальном мире.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🌆</div>
+        <h3>Уникальный мир</h3>
+        <p>Детально проработанные города, транспорт, экономика и атмосфера, которая цепляет с первых минут.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">👥</div>
+        <h3>Живое сообщество</h3>
+        <p>Тысячи игроков, активная администрация и постоянные ивенты — скучно не будет никогда.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">⚡</div>
+        <h3>Стабильные серверы</h3>
+        <p>Мощные серверы без лагов, быстрая загрузка и постоянные обновления контента.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🎁</div>
+        <h3>Бонусы новичкам</h3>
+        <p>Стартовый капитал, транспорт и набор для комфортного начала игры — всё бесплатно.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🛡️</div>
+        <h3>Честная игра</h3>
+        <p>Строгие правила и античит. Никакого читерства — только честный ролеплей.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="download">
+    <h2 class="reveal">Готов начать <span style="color:var(--red)">свою историю?</span></h2>
+    <p class="reveal">Скачай RED RUSSIA прямо сейчас и присоединяйся к сообществу!</p>
+    <div class="cta-actions reveal">
+      <button class="btn" onclick="openDownload()">⬇ Скачать RED RUSSIA <span class="arrow">→</span></button>
+      <button class="btn btn-ghost" onclick="openDonate()">💎 Донат</button>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 RED RUSSIA — Ролеплей игра. Все права защищены.
+  </footer>
+
+</div>
+
+<!-- Модальное окно выбора способа скачивания -->
+<div class="modal-overlay" id="downloadModal">
+  <div class="modal">
+    <h2>Скачать <span>RED RUSSIA</span></h2>
+    <p class="sub">Выбери удобный способ загрузки</p>
+
+    <div class="download-options">
+      <a href="https://t.me/RedRussiaApk" target="_blank" class="download-option">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+        <div class="opt-text">
+          <div class="opt-title">Telegram</div>
+          <div class="opt-desc">Скачать файл игры</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/1B4yH2uLJd8NRxRcuQBIoaksuEAiLJqMV/view?usp=sharing" target="_blank" class="download-option">
+        <img src="https://www.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png" alt="Google Drive">
+        <div class="opt-text">
+          <div class="opt-title">Google Диск</div>
+          <div class="opt-desc">Скачать файл игры</div>
+        </div>
+      </a>
+      <div class="download-option disabled">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='118' fill='%23007BFF'/%3E%3Ctext x='256' y='356' font-family='Arial Black,Arial,sans-serif' font-size='330' font-weight='900' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" alt="RuStore">
+        <div class="opt-text">
+          <div class="opt-title">RuStore</div>
+          <div class="opt-desc">Скачать файл игры</div>
+        </div>
+        <span class="opt-badge">Недоступно</span>
+      </div>
+    </div>
+
+    <button class="close-btn" onclick="closeDownload()">Отмена</button>
+  </div>
+</div>
+
+<!-- Модальное окно доната -->
+<div class="modal-overlay" id="donateModal">
+  <div class="modal">
+    <h2>Поддержать <span>RED RUSSIA</span></h2>
+    <p class="sub">Заполни данные — заявка придёт администратору на почту.</p>
+
+    <form id="donateForm" action="https://formsubmit.co/pahomovm832@gmail.com" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Донат RED RUSSIA">
+      <input type="hidden" name="_captcha" value="false">
+
+      <div class="field">
+        <label for="nick">Ник в игре</label>
+        <input type="text" id="nick" name="nick" placeholder="Например: Makc_Tramp" autocomplete="off">
+        <div class="field-error" id="nickError">Заполните поле</div>
+      </div>
+
+      <div class="field">
+        <label for="email">Почта</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com" autocomplete="off">
+        <div class="field-error" id="emailError">Заполните поле</div>
+      </div>
+
+      <div class="field">
+        <label for="amount">Сумма доната</label>
+        <div class="amount-row">
+          <input type="number" id="amount" name="amount" placeholder="Например: 500" min="1" step="1" autocomplete="off">
+          <select id="currency" name="currency" aria-label="Валюта">
+            <option value="₽">₽</option>
+            <option value="$">$</option>
+            <option value="€">€</option>
+          </select>
+        </div>
+        <div class="field-error" id="amountError">Заполните поле</div>
+      </div>
+
+      <div class="field">
+        <label for="server">Сервер</label>
+        <select id="server" name="server">
+          <option value="RED">RED</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn" id="donateSubmitBtn">💎 Задонатить</button>
+        <button type="button" class="close-btn" onclick="closeDonate()">Отмена</button>
+      </div>
+
+      <div class="form-status" id="donateStatus"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+  /* ========== МОДАЛКА СКАЧИВАНИЯ ========== */
+  const downloadModal = document.getElementById('downloadModal');
+  function openDownload() { downloadModal.classList.add('open'); }
+  function closeDownload() { downloadModal.classList.remove('open'); }
+  downloadModal.addEventListener('click', (e) => {
+    if (e.target === downloadModal) closeDownload();
+  });
+
+  /* ========== МОДАЛКА ДОНАТА ========== */
+  const donateModal = document.getElementById('donateModal');
+  const donateForm = document.getElementById('donateForm');
+  const donateStatus = document.getElementById('donateStatus');
+  const donateSubmitBtn = document.getElementById('donateSubmitBtn');
+
+  function openDonate() {
+    donateModal.classList.add('open');
+    clearAllErrors();
+    donateStatus.textContent = '';
+    donateStatus.className = 'form-status';
+  }
+  function closeDonate() {
+    donateModal.classList.remove('open');
+    donateStatus.textContent = '';
+    donateStatus.className = 'form-status';
+    clearAllErrors();
+  }
+  donateModal.addEventListener('click', (e) => {
+    if (e.target === donateModal) closeDonate();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeDownload();
+      closeDonate();
+    }
+  });
+
+  /* ========== ВАЛИДАЦИЯ ========== */
+  function showError(inputId, errorId, message) {
+    const input = document.getElementById(inputId);
+    const err = document.getElementById(errorId);
+    if (input) input.classList.add('invalid');
+    if (err) {
+      err.textContent = message || 'Заполните поле';
+      err.classList.add('show');
+    }
+  }
+
+  function clearError(inputId, errorId) {
+    const input = document.getElementById(inputId);
+    const err = document.getElementById(errorId);
+    if (input) input.classList.remove('invalid');
+    if (err) err.classList.remove('show');
+  }
+
+  function clearAllErrors() {
+    clearError('nick', 'nickError');
+    clearError('email', 'emailError');
+    clearError('amount', 'amountError');
+  }
+
+  ['nick', 'email', 'amount'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const errId = id + 'Error';
+      clearError(id, errId);
+      if (id === 'email' && el.value.trim() && !el.value.includes('@')) {
+        showError('email', 'emailError', 'Введите корректную почту');
+      }
+    });
+  });
+
+  /* ========== ПРОВЕРКА НИКА ========== */
+  function isValidNick(nick) {
+    return /^[A-Za-z0-9_]{3,20}$/.test(nick);
+  }
+
+  /* ========== ОТПРАВКА ДОНАТА ========== */
+  donateForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    clearAllErrors();
+    donateStatus.textContent = '';
+    donateStatus.className = 'form-status';
+
+    let hasError = false;
+
+    const nick = document.getElementById('nick').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const amountVal = document.getElementById('amount').value.trim();
+    const currency = document.getElementById('currency').value;
+    const server = document.getElementById('server').value;
+
+    if (!nick) {
+      showError('nick', 'nickError', 'Заполните поле');
+      hasError = true;
+    } else if (!isValidNick(nick)) {
+      showError('nick', 'nickError', 'Неверный ник. Латиница, цифры и «_», 3–20 символов');
+      hasError = true;
+    }
+
+    if (!email) {
+      showError('email', 'emailError', 'Заполните поле');
+      hasError = true;
+    } else if (!email.includes('@')) {
+      showError('email', 'emailError', 'Введите корректную почту');
+      hasError = true;
+    }
+
+    if (!amountVal) {
+      showError('amount', 'amountError', 'Заполните поле');
+      hasError = true;
+    } else if (Number(amountVal) <= 0 || isNaN(Number(amountVal))) {
+      showError('amount', 'amountError', 'Введите сумму больше 0');
+      hasError = true;
+    }
+
+    if (hasError) {
+      const firstInvalid = donateForm.querySelector('.invalid');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    donateSubmitBtn.disabled = true;
+    donateSubmitBtn.textContent = 'Отправка...';
+
+    const fullAmount = `${amountVal} ${currency}`;
+
+    try {
+      const formData = new FormData(donateForm);
+      formData.set('amount', fullAmount);
+      formData.set('server', server);
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+      const res = await fetch(donateForm.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' },
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+
+      if (res.ok) {
+        donateStatus.textContent = 'Отправлено! Спасибо за поддержку.';
+        donateStatus.className = 'form-status success';
+        donateForm.reset();
+        setTimeout(() => {
+          closeDonate();
+        }, 2500);
+      } else {
+        throw new Error('Ошибка отправки');
+      }
+    } catch (err) {
+      donateStatus.textContent = 'Письмо не отправилось. Переходим в Telegram...';
+      donateStatus.className = 'form-status info';
+
+      const text = encodeURIComponent(
+        `Здравствуйте! Хочу задонатить RED RUSSIA.\n\n` +
+        `Ник: ${nick}\n` +
+        `Почта: ${email}\n` +
+        `Сумма: ${fullAmount}\n` +
+        `Сервер: ${server}`
+      );
+
+      setTimeout(() => {
+        window.open(`https://t.me/makcicoff?text=${text}`, '_blank');
+        closeDonate();
+      }, 1200);
+    } finally {
+      donateSubmitBtn.disabled = false;
+      donateSubmitBtn.textContent = '💎 Задонатить';
+    }
+  });
+
+  /* ========== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ ========== */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
